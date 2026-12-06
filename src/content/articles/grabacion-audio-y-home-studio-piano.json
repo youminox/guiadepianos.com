@@ -1,0 +1,91 @@
+{
+  "slug": "grabacion-audio-y-home-studio-piano",
+  "pillar": "grabacion-audio-y-home-studio-piano",
+  "path": "/grabacion-audio-y-home-studio-piano/",
+  "isPillar": true,
+  "isTransactional": true,
+  "llmAuthored": true,
+  "primaryKeyword": "como grabar piano digital en casa interfaces audio y vst",
+  "title": "Grabación de Piano Digital en Casa: Interfaces de Audio, Cables TRS, VST y YouTube",
+  "seoTitle": "Grabación de Piano Digital en Casa: Interfaces de Audio, Cables TRS, VST y YouTube | GuiaDePianos.com",
+  "metaDescription": "Para grabar tu piano digital sin ruido de habitación ni distorsión, evita el micrófono del teléfono y captura señal directa: usa una interfaz de audio USB ",
+  "excerpt": "Para grabar tu piano digital sin ruido de habitación ni distorsión, evita el micrófono del teléfono y captura señal directa: usa una interfaz de audio USB estéreo de 2 entradas (como Focusrite Scarlett 2i2) conectada con cables TS/TRS de 1/4\", o graba MIDI por USB-B para disparar librerías VST de concierto.",
+  "quickAnswer": "Para grabar tu piano digital sin ruido de habitación ni distorsión, evita el micrófono del teléfono y captura señal directa: usa una **interfaz de audio USB estéreo de 2 entradas** (como **Focusrite Scarlett 2i2**) conectada con cables **TS/TRS de 1/4\"**, o graba **MIDI por USB-B** para disparar librerías VST de concierto.",
+  "readingMinutes": 7,
+  "image": {
+    "prompt": "Modern home music production desk with an 88-key digital piano wired via balanced 1/4-inch cables into a red USB audio interface beside compact studio monitors and a laptop DAW, warm studio lighting, zero text",
+    "alt": "Piano digital conectado mediante interfaz de audio USB y cables TRS a monitores de estudio y portátil"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "En esta guía pilar de **GuiaDePianos.com** reunimos todo lo que necesitas sobre **como grabar piano digital en casa interfaces audio y vst**. Nuestro enfoque técnico parte siempre de criterios verificables: compatibilidad real de conexiones, sensación física bajo los dedos, espacio disponible en casa y aprovechamiento máximo de cada dólar invertido."
+    },
+    {
+      "type": "h2",
+      "text": "Qué Encontrarás en Este Cluster Especializado"
+    },
+    {
+      "type": "p",
+      "text": "Para grabar tu piano digital sin ruido de habitación ni distorsión, evita el micrófono del teléfono y captura señal directa: usa una **interfaz de audio USB estéreo de 2 entradas** (como **Focusrite Scarlett 2i2**) conectada con cables **TS/TRS de 1/4\"**, o graba **MIDI por USB-B** para disparar librerías VST de concierto."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Objetivo Principal",
+        "Solución Recomendada",
+        "Equipamiento Compatible en Amazon"
+      ],
+      "rows": [
+        [
+          "Empezar con base sólida en casa",
+          "Práctica diaria estructurada de 15–30 min",
+          "Yamaha P-145 / PSR-E383 + Pedal M-Audio SP-2"
+        ],
+        [
+          "Sonido limpio sin ruido ambiente",
+          "Conexión directa por línea estéreo o USB-MIDI",
+          "Interfaz Focusrite Scarlett 2i2 + Cables TRS"
+        ],
+        [
+          "Producción musical o viajes frecuentes",
+          "Controlador MIDI con pads/faders o piano plegable",
+          "Arturia KeyLab Essential / Carry-On 88"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Consejo editorial de verificación",
+      "text": "Cada guía enlazada dentro de esta categoría ha sido estructurada para evitar solapamientos: responde a una duda o producto concreto para que encuentres la respuesta exacta sin rodeos."
+    },
+    {
+      "type": "cta",
+      "text": "Compara precios actualizados y compatibilidad en Amazon EE. UU. desde las tarjetas recomendadas en cada guía de esta sección."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Qué cubre exactamente la sección de Grabación de Piano Digital en Casa?",
+      "a": "Para grabar tu piano digital sin ruido de habitación ni distorsión, evita el micrófono del teléfono y captura señal directa: usa una interfaz de audio USB estéreo de 2 entradas (como Focusrite Scarlett 2i2) conectada con cables TS/TRS de 1/4\", o graba MIDI por USB-B para disparar librerías VST de concierto."
+    },
+    {
+      "q": "¿Sirven estas guías tanto para teclados de 61 teclas como para pianos de 88 teclas?",
+      "a": "Sí. Indicamos explícitamente qué técnicas, cables, interfaces y accesorios funcionan en ambos formatos y cuándo conviene un modelo de 88 teclas contrapesadas."
+    },
+    {
+      "q": "¿Los productos recomendados funcionan fuera de Estados Unidos?",
+      "a": "Sí, la mayoría de interfaces USB, controladores MIDI, audífonos y fuentes multivoltaje (100–240V) funcionan en cualquier país; en cada reseña detallamos la compatibilidad eléctrica y de conectores."
+    }
+  ],
+  "related": [
+    "/conexiones-midi-apps-y-aprendizaje/como-conectar-tu-piano-digital-o-teclado-al-ipad-por-cable-usb-midi-paso-a-paso/",
+    "/mejores-pianos-teclados-y-accesorios/mejores-monitores-y-altavoces-para-piano-digital-en-casa/",
+    "/grabacion-audio-y-home-studio-piano/focusrite-scarlett-2i2-4th-gen-para-piano-digital/",
+    "/grabacion-audio-y-home-studio-piano/grabar-piano-por-linea-lr-vs-usb-audio-vs-midi-vst/"
+  ],
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "imageUrl": null
+}

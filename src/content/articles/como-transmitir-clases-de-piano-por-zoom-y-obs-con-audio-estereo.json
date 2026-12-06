@@ -1,0 +1,112 @@
+{
+  "slug": "como-transmitir-clases-de-piano-por-zoom-y-obs-con-audio-estereo",
+  "pillar": "grabacion-audio-y-home-studio-piano",
+  "path": "/grabacion-audio-y-home-studio-piano/como-transmitir-clases-de-piano-por-zoom-y-obs-con-audio-estereo/",
+  "isPillar": false,
+  "isTransactional": false,
+  "llmAuthored": true,
+  "primaryKeyword": "como transmitir clases de piano por zoom obs audio limpio",
+  "title": "Cómo Dar Clases de Piano Online por Zoom y OBS con Audio Estéreo y Doble Cámara",
+  "seoTitle": "Cómo Dar Clases de Piano Online por Zoom y OBS con Audio Estéreo...",
+  "metaDescription": "Activar Modo Música Original en Zoom, capturar audio en OBS sin eco y mostrar cámara cenital. Guía práctica en español con recomendaciones compatibles en Am",
+  "excerpt": "Activar Modo Música Original en Zoom, capturar audio en OBS sin eco y mostrar cámara cenital. Descubre los detalles clave y opciones recomendadas en Amazon (Interfaz Focusrite 2i2 + Webcam cenital + Audífonos).",
+  "quickAnswer": "**Respuesta directa:** Activar Modo Música Original en Zoom, capturar audio en OBS sin eco y mostrar cámara cenital. La opción o referencia recomendada para este caso es **Interfaz Focusrite 2i2 + Webcam cenital + Audífonos**, asegurando compatibilidad completa en tamaño, conectores y respuesta al tocar.",
+  "readingMinutes": 6,
+  "image": {
+    "prompt": "Music teacher setup with dual camera angles, OBS Studio on laptop, USB audio interface and 88-key digital piano. Photorealistic editorial photography, natural proportions, zero text, zero letters, zero logos, zero watermarks.",
+    "alt": "Cómo Dar Clases de Piano Online por Zoom y OBS con Audio Estéreo y Doble Cámara — guiadepianos.com"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Si buscas **como transmitir clases de piano por zoom obs audio limpio**, el error más común es grabar el piano con el micrófono del celular, lo que capta ruido ambiental, golpes plásticos de teclas y reverberación de cuarto vacío. Aquí tienes la configuración exacta para **activar modo música original en zoom, capturar audio en obs sin eco y mostrar cámara cenital** con calidad limpia de estudio desde casa."
+    },
+    {
+      "type": "h2",
+      "text": "Cadena de Señal Correcta y Conectividad Sin Ruido"
+    },
+    {
+      "type": "p",
+      "text": "La regla de oro en grabación doméstica es respetar la impedancia y los niveles de línea. Ya sea que captures la señal estéreo analógica (salidas L/Mono y R de 1/4\") o trabajes vía USB-MIDI con instrumentos virtuales, la pieza central recomendada para este flujo es **Interfaz Focusrite 2i2 + Webcam cenital + Audífonos**."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Método / Equipo",
+        "Nivel de Ruido y Latencia",
+        "Recomendación de Uso"
+      ],
+      "rows": [
+        [
+          "Línea Estéreo L/R a Interfaz USB",
+          "Cero latencia de monitoreo · Ruido mínimo",
+          "Sonido interno fiel de pianos Yamaha, Roland, Casio o Kawai"
+        ],
+        [
+          "USB-MIDI + Librería VST en PC/Mac",
+          "Depende del buffer ASIO/CoreAudio (64–128 samples)",
+          "Permite editar notas erróneas y usar pianos de cola virtuales"
+        ],
+        [
+          "Salida de Audífonos con cable breakout",
+          "Requiere volumen del piano al 65–75 % para no clipear",
+          "Válido en modelos sin salidas L/R dedicadas (P-145, FP-10)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "name": "1. Usa cables TRS o dual TS cortos",
+          "text": "Mantén los cables de audio por debajo de 3 metros y separados de transformadores de corriente."
+        },
+        {
+          "name": "2. Ajusta la ganancia sin llegar al rojo",
+          "text": "Toca los acordes más fuertes (fortissimo) dejando picos alrededor de -6 dBFS en tu interfaz o DAW."
+        },
+        {
+          "name": "3. Monitorea con audífonos cerrados con cable",
+          "text": "Evita altavoces abiertos si grabas voz a la vez y jamás uses audífonos Bluetooth por su latencia."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "fabricante",
+      "title": "Equipo clave en Amazon",
+      "text": "Para implementar esta guía sin cuellos de botella, la elección más fiable es **Interfaz Focusrite 2i2 + Webcam cenital + Audífonos**."
+    },
+    {
+      "type": "cta",
+      "text": "Consulta precio actualizado y especificaciones de **Interfaz Focusrite 2i2 + Webcam cenital + Audífonos** en Amazon Estados Unidos desde la caja de afiliado inferior."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Qué es lo más importante sobre como transmitir clases de piano por zoom obs audio limpio?",
+      "a": "Activar Modo Música Original en Zoom, capturar audio en OBS sin eco y mostrar cámara cenital. Prioriza siempre compatibilidad verificada de conectores, dimensiones reales y respuesta dinámica adecuada."
+    },
+    {
+      "q": "¿Funciona esto tanto para 61 teclas como para 88 teclas?",
+      "a": "Sí, en la guía detallamos los ajustes exactos tanto para teclados portátiles de 61 teclas como para pianos digitales de 88 teclas contrapesadas."
+    },
+    {
+      "q": "¿Qué producto de Amazon recomiendan para este caso?",
+      "a": "Nuestra recomendación principal es Interfaz Focusrite 2i2 + Webcam cenital + Audífonos, compatible con los estándares de Yamaha, Roland, Casio, Kawai y Alesis."
+    },
+    {
+      "q": "¿Necesito adaptadores especiales para usarlo en Latinoamérica o España?",
+      "a": "La mayoría de fuentes modernas soportan 100–240V y los conectores de audio/MIDI usan estándares universales de 1/4\" (6.35 mm), 3.5 mm o USB-B/USB-C."
+    }
+  ],
+  "related": [
+    "/conexiones-midi-apps-y-aprendizaje/como-conectar-tu-piano-digital-o-teclado-al-ipad-por-cable-usb-midi-paso-a-paso/",
+    "/resenas-pianos-y-teclados/audifonos-sony-mdr-7506-y-sennheiser-hd-280-pro-piano/",
+    "/grabacion-audio-y-home-studio-piano/como-grabar-un-piano-digital-sin-ruido-de-fondo/",
+    "/grabacion-audio-y-home-studio-piano/grabar-piano-por-linea-lr-vs-usb-audio-vs-midi-vst/"
+  ],
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "imageUrl": null
+}

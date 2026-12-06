@@ -353,6 +353,138 @@ export const CATALOG: Record<string, AmazonProductRecommendation> = {
     queryES: "Cable USB MIDI Tipo B a USB C Piano Digital Teclado y Cubrepolvo 88 61 Teclas",
     ctaLabel: "Ver Cable USB-MIDI y Cubrepolvo en Amazon",
   },
+  FOCUSRITE_SCARLETT_2I2: {
+    id: "focusrite-scarlett-2i2",
+    badge: "🎙️ #1 Interfaz de Audio Estéreo para Grabar Piano Digital",
+    title: "Focusrite Scarlett 2i2 (4th Gen) — Interfaz de Audio USB-C con 2 Entradas de Línea Estéreo para Piano y Voz",
+    subtitle:
+      "La interfaz estándar de estudio casero para grabar pianos digitales en estéreo real (L/R) sin ruido de fondo, compatible con Windows ASIO, Mac, iPad USB-C, GarageBand y OBS.",
+    features: [
+      "2 entradas combo XLR/1/4\" con modo de línea balanceada y función Loopback integrada para grabar sobre pistas",
+      "Rango dinámico de 120 dB y latencia ultrabaja para tocar librerías VST (Pianoteq, Keyscape) en tiempo real",
+      "Alimentación directa por USB-C y salida independiente de audífonos de 1/4\" con perilla de monitoreo directo",
+    ],
+    categoryType: "midi-accessory",
+    specs: {
+      budget: "precio variable en Amazon",
+      keyFeel: "Grabación Estéreo 24-bit/192kHz + Cero Ruido",
+      spaceSize: "18.0 × 9.9 cm · Compacta para Escritorio",
+      compatibility: "Salidas L/R o Audífonos de Yamaha, Roland, Casio, Kawai y PC/Mac/iPad",
+    },
+    queryUS: "Focusrite Scarlett 2i2 4th Gen USB Audio Interface",
+    queryES: "Focusrite Scarlett 2i2 4a Generacion Interfaz Audio USB",
+    ctaLabel: "Ver Focusrite Scarlett 2i2 en Amazon",
+  },
+  ARTURIA_KEYLAB_88: {
+    id: "arturia-keylab-88",
+    badge: "🎛️ Controlador MIDI de Producción con Analog Lab Incluido",
+    title: "Arturia KeyLab Essential 88 MK3 — Controlador MIDI de 88 Teclas Semicontrapesadas con Pads y Faders",
+    subtitle:
+      "Ideal para productores y home studios que quieren 88 teclas ligeras con integración nativa para Ableton, Logic Pro, FL Studio y cientos de pianos virtuales incluidos en Analog Lab V.",
+    features: [
+      "88 teclas híbridas sensibles a la velocidad con ruedas de pitch/modulación, 9 faders, 9 encoders y 8 pads RGB",
+      "Incluye licencia de Analog Lab V, Ableton Live Lite y UVI Model D Grand Piano listo para tocar",
+      "Puerto USB-C bus-powered, salida MIDI DIN de 5 pines y entrada para pedal de sustain universal de 1/4\"",
+    ],
+    categoryType: "midi-accessory",
+    specs: {
+      budget: "precio variable en Amazon",
+      keyFeel: "88 Teclas Semicontrapesadas + Pads y Faders",
+      spaceSize: "126.0 × 26.1 cm · 8.5 kg",
+      compatibility: "PC, Mac, iPad USB-C · Pedal M-Audio SP-2 · Ableton/Logic/FL Studio",
+    },
+    queryUS: "Arturia KeyLab Essential 88 MK3 MIDI Keyboard Controller",
+    queryES: "Arturia KeyLab Essential 88 MK3 Controlador MIDI",
+    ctaLabel: "Ver Arturia KeyLab Essential 88 MK3 en Amazon",
+  },
+  CARRY_ON_88_FOLDING: {
+    id: "carry-on-88-plegable",
+    badge: "✈️ Piano Plegable de 88 Teclas para Viajar en Mochila",
+    title: "Carry-On / Donner Folding Piano 88 — Piano Digital Plegable de 88 Teclas con Batería Recargable y Bluetooth MIDI",
+    subtitle:
+      "Se pliega por la mitad en segundos para caber en una maleta de cabina o mochila, permitiendo practicar digitación y escalas de 88 teclas en hoteles y viajes sin enchufes.",
+    features: [
+      "88 teclas de tamaño estándar sensibles a la velocidad con bisagra metálica reforzada y solo 1.6–2.4 kg de peso",
+      "Batería interna recargable por USB-C con hasta 8 horas de autonomía, altavoces estéreo y salida de audífonos",
+      "Incluye funda de transporte, pedal de sustain compacto y puerto USB-MIDI + Bluetooth MIDI",
+    ],
+    categoryType: "keyboard-61",
+    specs: {
+      budget: "precio variable en Amazon",
+      keyFeel: "88 Teclas Ligeras Plegables (Para Viaje y Práctica)",
+      spaceSize: "Plegado: 63 × 12.6 cm · Desplegado: 126 cm",
+      compatibility: "Batería USB-C · iPad/iPhone Bluetooth MIDI · Audífonos 3.5 mm",
+    },
+    queryUS: "Folding 88 Key Digital Piano Portable Travel Rechargeable",
+    queryES: "Piano Digital Plegable 88 Teclas Portatil Bateria",
+    ctaLabel: "Ver Pianos Plegables de 88 Teclas en Amazon",
+  },
+  PRESONUS_ERIS_35: {
+    id: "presonus-eris-3-5",
+    badge: "🔊 Monitores de Estudio Estéreo para Potenciar tu Piano en Casa",
+    title: "PreSonus Eris 3.5 Gen 2 — Par de Monitores Activos de Estudio de 50W con Cables TRS Balanceados",
+    subtitle:
+      "Transforman al instante el sonido de cualquier piano digital o controlador MIDI conectado al PC con graves definidos, respuesta plana sin latencia y control de ecualización en sala.",
+    features: [
+      "Drivers de Kevlar de 3.5\" y tweeters de cúpula de seda con 50W Clase AB para escuchar el estéreo real del piano",
+      "Entradas traseras balanceadas TRS de 1/4\" y RCA más salida frontal de audífonos y control de graves/agudos",
+      "Cero latencia DSP (a diferencia de barras de sonido o altavoces Bluetooth)",
+    ],
+    categoryType: "midi-accessory",
+    specs: {
+      budget: "precio variable en Amazon",
+      keyFeel: "Audio Estéreo de Estudio 0 ms Latencia",
+      spaceSize: "14.1 × 16.4 × 21.0 cm por monitor",
+      compatibility: "Salidas L/R de Piano Digital, Interfaces Focusrite y PC/Mac",
+    },
+    queryUS: "PreSonus Eris 3.5 Gen 2 Studio Monitor Speakers",
+    queryES: "PreSonus Eris 3.5 Gen 2 Monitores Estudio Activos",
+    ctaLabel: "Ver Monitores PreSonus Eris 3.5 Gen 2 en Amazon",
+  },
+  BEYERDYNAMIC_DT770: {
+    id: "beyerdynamic-dt-770-pro",
+    badge: "🎧 Comodidad Extrema de Terciopelo para Sesiones Largas",
+    title: "Beyerdynamic DT 770 Pro (32 Ω / 80 Ω) — Audífonos Cerrados Alemanes con Almohadillas de Terciopelo",
+    subtitle:
+      "El estándar de comodidad para estudiar piano 2 horas seguidas sin sudor ni presión en las orejas, con aislamiento nocturno cerrado y adaptador dorado roscado de 1/4\".",
+    features: [
+      "Almohadillas circumaurales de terciopelo transpirable reemplazables e impedancia de 32 Ω / 80 Ω compatible sin ampli",
+      "Cable recto de 3 metros (versión 80 Ω) o 1.6 m (32 Ω) con conector 3.5 mm y adaptador profesional de 6.35 mm (1/4\")",
+      "Excelente separación estéreo para apreciar la resonancia de cuerdas y el medio pedal",
+    ],
+    categoryType: "headphones",
+    specs: {
+      budget: "precio variable en Amazon",
+      keyFeel: "0 ms Latencia · Aislamiento Cerrado + Terciopelo",
+      spaceSize: "Cable de 3 m + Adaptador Roscado 1/4\" (6.35 mm)",
+      compatibility: "Todos los pianos digitales Yamaha, Roland, Casio, Kawai y Focusrite",
+    },
+    queryUS: "Beyerdynamic DT 770 PRO 80 Ohm Studio Headphones",
+    queryES: "Beyerdynamic DT 770 PRO 80 Ohm Auriculares Estudio",
+    ctaLabel: "Ver Beyerdynamic DT 770 Pro en Amazon",
+  },
+  LIBROS_FABER_ALFRED: {
+    id: "libros-faber-alfred",
+    badge: "📖 Métodos #1 de Estudio en Casa + Lámpara LED de Partituras",
+    title: "Faber Adult Piano Adventures / Alfred's All-in-One — Libros de Teoría, Acordes y Partituras para Principiantes",
+    subtitle:
+      "La guía progresiva más usada por profesores y autodidactas para dominar lectura en clave de sol y fa, acordes pop y técnica de manos desde el primer día.",
+    features: [
+      "Progresión clara desde postura, ritmo y clave de sol/fa hasta acordes, inversiones y repertorio clásico/moderno",
+      "Incluye acceso a pistas de audio y acompañamientos online para practicar con metrónomo real",
+      "Ideal para combinar con un teclado de 61 teclas Touch Response o un piano de 88 teclas contrapesadas",
+    ],
+    categoryType: "midi-accessory",
+    specs: {
+      budget: "precio variable en Amazon",
+      keyFeel: "Lectura, Acordes, Cifrado y Técnica Progresiva",
+      spaceSize: "Edición Espiral Plana (No Se Cierra en el Atril)",
+      compatibility: "Apto para Pianos de 88 Teclas y Teclados de 61 Teclas",
+    },
+    queryUS: "Adult Piano Adventures All in One Piano Course Book 1 Faber",
+    queryES: "Adult Piano Adventures Libro 1 Faber Piano Principiantes",
+    ctaLabel: "Ver Libros de Piano Faber y Alfred en Amazon",
+  },
 };
 
 export interface ContextualAmazonBundle {
@@ -654,6 +786,77 @@ export function getContextualAmazonProducts(
         CATALOG.CASIO_PX_S1100,
       ],
       vsCompetitor: CATALOG.YAMAHA_P145,
+    };
+  }
+
+  // 12b. Grabación de Audio, Interfaces y Home Studio (Cluster Nuevo)
+  if (
+    category === "grabacion-audio-y-home-studio-piano" ||
+    text.includes("scarlett") ||
+    text.includes("focusrite") ||
+    text.includes("interfaz") ||
+    text.includes("grabar") ||
+    text.includes("vst") ||
+    text.includes("eris") ||
+    text.includes("monitores")
+  ) {
+    return {
+      sectionTitle: "Equipo Recomendado en Amazon para Grabar tu Piano Digital en Casa Sin Ruido",
+      sectionSubtitle:
+        "Interfaces USB estéreo, monitores de estudio de 0 ms de latencia y audífonos de mezcla compatibles con Yamaha, Roland, Casio y PC/Mac/iPad.",
+      products: [
+        CATALOG.FOCUSRITE_SCARLETT_2I2,
+        CATALOG.PRESONUS_ERIS_35,
+        CATALOG.BEYERDYNAMIC_DT770,
+      ],
+      vsCompetitor: CATALOG.HEADPHONES_ATH_M20X,
+    };
+  }
+
+  // 12c. Controladores MIDI, Pianos Plegables y Arreglistas (Cluster Nuevo)
+  if (
+    category === "controladores-midi-y-teclados-produccion" ||
+    text.includes("controlador-midi") ||
+    text.includes("keylab") ||
+    text.includes("keystation") ||
+    text.includes("launchkey") ||
+    text.includes("plegable") ||
+    text.includes("arreglista") ||
+    text.includes("carry-on")
+  ) {
+    return {
+      sectionTitle: "Controladores MIDI, Pianos Plegables y Pedales Compatibles en Amazon EE. UU.",
+      sectionSubtitle:
+        "Teclados maestros USB para producción en DAW, modelos plegables para viajar y el pedal universal con selector de polaridad.",
+      products: [
+        CATALOG.ARTURIA_KEYLAB_88,
+        CATALOG.CARRY_ON_88_FOLDING,
+        CATALOG.MAUDIO_SP2_PEDAL,
+      ],
+      vsCompetitor: CATALOG.YAMAHA_P145,
+    };
+  }
+
+  // 12d. Teoría Práctica, Acordes y Rutinas en Casa (Cluster Nuevo)
+  if (
+    category === "teoria-acordes-y-practica-en-casa" ||
+    text.includes("acorde") ||
+    text.includes("partitura") ||
+    text.includes("escala") ||
+    text.includes("hanon") ||
+    text.includes("arpegio") ||
+    text.includes("solfeo")
+  ) {
+    return {
+      sectionTitle: "Material Recomendado para Practicar Teoría, Acordes y Partituras en Casa",
+      sectionSubtitle:
+        "Combina el mejor método de estudio con un piano de 88 teclas contrapesadas o 61 teclas sensibles al tacto y pedal de sustain.",
+      products: [
+        CATALOG.LIBROS_FABER_ALFRED,
+        CATALOG.YAMAHA_P145,
+        CATALOG.MAUDIO_SP2_PEDAL,
+      ],
+      vsCompetitor: CATALOG.ROLAND_FP10,
     };
   }
 

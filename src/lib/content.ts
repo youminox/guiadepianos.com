@@ -157,12 +157,52 @@ const PILLAR_SCENE_POOLS: Record<string, string[]> = {
     "scene-mantenimiento-4",
     "og-default",
   ],
+  "teoria-acordes-y-practica-en-casa": [
+    "scene-principiantes-2",
+    "scene-principiantes-3",
+    "scene-principiantes-4",
+    "home-teclas-88-martillo",
+    "scene-sensacion-2",
+    "scene-sensacion-4",
+  ],
+  "grabacion-audio-y-home-studio-piano": [
+    "scene-midi-4",
+    "scene-audifonos-2",
+    "scene-audifonos-3",
+    "home-audifonos-piano",
+    "scene-comparativas-4",
+    "scene-mejores-4",
+  ],
+  "controladores-midi-y-teclados-produccion": [
+    "scene-midi-2",
+    "scene-midi-3",
+    "home-teclado-61",
+    "scene-resenas-4",
+    "scene-mejores-2",
+    "scene-espacio-2",
+  ],
 };
 
-function resolveArticleImage(a: Article): string {
+function resolveArticleImage(a: Article, pillarCountMap: Map<string, number>): string {
   const imgArt = path.join(PUBLIC, "img/articulos", `${a.slug}.webp`);
   if (fs.existsSync(imgArt)) {
     return `/img/articulos/${a.slug}.webp`;
+  }
+  if (a.isPillar) {
+    const imgCat = path.join(PUBLIC, "img/ambiente", `cat-${a.pillar}.webp`);
+    if (fs.existsSync(imgCat)) return `/img/ambiente/cat-${a.pillar}.webp`;
+    const pool0 = (PILLAR_SCENE_POOLS[a.pillar] || [])[0];
+    if (pool0 && fs.existsSync(path.join(PUBLIC, "img/ambiente", `${pool0}.webp`))) {
+      return `/img/ambiente/${pool0}.webp`;
+    }
+  }
+  const idx = pillarCountMap.get(a.pillar) || 0;
+  pillarCountMap.set(a.pillar, idx + 1);
+  const pool = PILLAR_SCENE_POOLS[a.pillar] || ["home-hero-piano"];
+  const candidate = pool[idx % pool.length];
+  const candidatePath = path.join(PUBLIC, "img/ambiente", `${candidate}.webp`);
+  if (fs.existsSync(candidatePath)) {
+    return `/img/ambiente/${candidate}.webp`;
   }
   const imgAmb = path.join(PUBLIC, "img/ambiente", `cat-${a.pillar}.webp`);
   return fs.existsSync(imgAmb)
@@ -184,7 +224,7 @@ export function getAllContent(): Article[] {
       const a = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8"));
       if (!isValidArticle(a) || seen.has(a.path)) continue;
       seen.add(a.path);
-      const imageUrl = resolveArticleImage(a);
+      const imageUrl = resolveArticleImage(a, pillarCountMap);
       list.push({
         ...a,
         isPillar: Boolean(a.isPillar),

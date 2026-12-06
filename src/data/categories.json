@@ -94,5 +94,29 @@
     "icon": "🛡️",
     "accent": "#6d28d9",
     "description": "Cómo limpiar las teclas blancas y negras sin dañar los sensores ni el acabado mate, protección contra el polvo, humedad y mascotas con cubrepolvos a medida, y cómo elegir una funda acolchada con ruedas (Gig Bag) según los centímetros de tu piano."
+  },
+  {
+    "slug": "teoria-acordes-y-practica-en-casa",
+    "name": "Teoría Práctica, Acordes y Rutinas en Casa",
+    "short": "Teoría y Práctica",
+    "icon": "🎼",
+    "accent": "#B87A28",
+    "description": "Lectura de partituras, acordes, inversiones, progresiones pop, independencia de manos y rutinas diarias para aprovechar tu piano de 61 u 88 teclas."
+  },
+  {
+    "slug": "grabacion-audio-y-home-studio-piano",
+    "name": "Grabación de Piano Digital, Interfaces y VST",
+    "short": "Grabación y Studio",
+    "icon": "🎙️",
+    "accent": "#0F766E",
+    "description": "Cómo grabar tu piano digital sin ruido con interfaces de audio USB, cables TRS/TS, librerías VST, GarageBand, YouTube y clases online."
+  },
+  {
+    "slug": "controladores-midi-y-teclados-produccion",
+    "name": "Controladores MIDI, Pianos Plegables y Arreglistas",
+    "short": "MIDI y Producción",
+    "icon": "🎛️",
+    "accent": "#7C3AED",
+    "description": "Guías y reseñas de controladores MIDI de 61 y 88 teclas, pianos plegables de viaje y teclados arreglistas con ritmos en Amazon EE. UU."
   }
 ]
