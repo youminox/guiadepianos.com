@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 // guiadepianos-images — genera imágenes para guiadepianos.com con la API de imágenes de OpenAI (ChatGPT Image API)
-// en calidad media (quality: "medium") y formato WebP ligero.
+// usando gpt-image-2.5-flare, calidad low (quality: "low") y formato WebP ligero.
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -51,7 +51,7 @@ Deno.serve(async (req: Request) => {
     let bytes: Uint8Array | null = null;
     let modelUsed = "";
     const errors: string[] = [];
-    for (const model of ["gpt-image-1", "gpt-image-1-mini"]) {
+    for (const model of ["gpt-image-2.5-flare"]) {
       const r = await fetch("https://api.openai.com/v1/images/generations", {
         method: "POST",
         headers: {
@@ -62,7 +62,7 @@ Deno.serve(async (req: Request) => {
           model,
           prompt: fullPrompt,
           size: imgSize,
-          quality: "medium",
+          quality: "low",
           output_format: "webp",
           output_compression: 82,
           n: 1,
@@ -99,7 +99,7 @@ Deno.serve(async (req: Request) => {
       completion_tokens: 0,
       total_tokens: 0,
       images_generated: 1,
-      estimated_cost_usd: modelUsed === "gpt-image-1" ? 0.063 : 0.015,
+      estimated_cost_usd: 0.015,
       slug,
     });
 
