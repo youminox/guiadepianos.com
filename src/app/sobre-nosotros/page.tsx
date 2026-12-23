@@ -9,7 +9,7 @@ import {
 } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `Sobre Nosotros y Carlos Lingan Borja | ${SITE_NAME}`,
+  title: `Sobre Nosotros y Carlos Eden Lingan Borja | ${SITE_NAME}`,
   description: `Conoce la misión de ${SITE_NAME} y a su fundador ${LEGAL_OWNER} (${LEGAL_LOCATION}), especialistas en guías de pianos digitales, teclados y accesorios compatibles.`,
   alternates: { canonical: `${SITE_URL}/sobre-nosotros/` },
 };

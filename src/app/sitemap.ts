@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const fixed = [
     { path: "/", p: 1, f: "weekly" as const },
+    { path: "/carlos-eden-lingan-borja/", p: 0.7, f: "monthly" as const },
     { path: "/sobre-nosotros/", p: 0.6, f: "yearly" as const },
     { path: "/contacto/", p: 0.5, f: "yearly" as const },
     { path: "/divulgacion-de-afiliados/", p: 0.4, f: "yearly" as const },

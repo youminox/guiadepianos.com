@@ -5,11 +5,11 @@ import keywordMap from "@/data/keyword_map.json";
 
 export const SITE_URL = "https://guiadepianos.com";
 export const SITE_NAME = "Guía de Pianos";
-export const LEGAL_OWNER = "CARLOS LINGAN BORJA";
+export const LEGAL_OWNER = "CARLOS EDEN LINGAN BORJA";
 export const LEGAL_LOCATION = "Lima, Perú";
 export const LEGAL_EMAIL = "info@charlielingan.com";
 export const LEGAL_LINE =
-  "Titular del sitio web: CARLOS LINGAN BORJA, domiciliado en Lima, Perú · Correo electrónico: info@charlielingan.com";
+  "Titular del sitio web: CARLOS EDEN LINGAN BORJA, domiciliado en Lima, Perú · Correo electrónico: info@charlielingan.com";
 export const PIANO_DISCLAIMER =
   "las marcas comerciales mencionadas (Yamaha, Roland, Casio, Kawai, Korg, Alesis, Donner, M-Audio, Audio-Technica, Sony, Sennheiser, AKG, On-Stage, Liquid Stands, Plixio, entre otras) pertenecen a sus respectivos propietarios; este portal realiza análisis técnicos independientes y participa en el Programa de Afiliados de Amazon";
 export const PUBLISHED = "2026-11-23";
@@ -317,13 +317,15 @@ export const organizationLd = {
 export const personLd = {
   "@type": "Person",
   "@id": `${SITE_URL}/#carlos`,
-  name: LEGAL_OWNER,
+  name: "Carlos Eden Lingan Borja",
+  alternateName: "Charlie Lingan",
   email: LEGAL_EMAIL,
-  jobTitle: "Fundador & Editor Jefe de GuiaDePianos.com",
+  jobTitle: "Fundador, Titular y Director Editorial de GuiaDePianos.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lima",
     addressCountry: "PE",
   },
-  url: `${SITE_URL}/sobre-nosotros/`,
+  url: "https://charlielingan.com",
+  sameAs: ["https://charlielingan.com"],
 };
