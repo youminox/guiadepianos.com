@@ -11,6 +11,7 @@ import {
 import GuiaDePianosChatWidget from "@/components/GuiaDePianosChatWidget";
 import SmoothScroll from "@/components/SmoothScroll";
 import { JsonLd } from "@/components/Breadcrumbs";
+import AmazonClickTracker from "./AmazonClickTracker";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -109,6 +110,7 @@ export default function RootLayout({
         {children}
         <GuiaDePianosChatWidget />
         <SmoothScroll />
+              <AmazonClickTracker />
       </body>
     </html>
   );
