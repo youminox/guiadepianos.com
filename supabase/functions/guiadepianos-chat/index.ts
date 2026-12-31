@@ -19,6 +19,7 @@ const SITE = "https://guiadepianos.com";
 const ALLOWED_MODELS = ["gpt-4o-mini", "gpt-4o"];
 const AMAZON_TAG_US = "guiadepianos-20";
 const AMAZON_TAG_ES = "guiadepianos02-21";
+const AMAZON_LIVE_TIMEOUT_MS = 2200;
 
 export interface ArticleRow {
   slug: string;
@@ -42,109 +43,434 @@ export interface ArticleCard {
   excerpt: string;
 }
 
-export interface AmazonProductCard {
+export interface AmazonCatalogItem {
   id: string;
   badge: string;
   title: string;
   subtitle: string;
   rating: string;
   reviewsCount: string;
+  asinES?: string;
+  queryES: string;
+  queryUS: string;
   urlUS: string;
   urlES: string;
+  ctaLabel: string;
 }
 
-const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
+export interface AmazonProductCard {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  rating?: string;
+  reviewsCount?: string;
+  image: string | null;
+  priceDisplay: string | null;
+  listPriceDisplay: string | null;
+  savingsPercentage: number | null;
+  inStock: boolean | null;
+  isOutOfStock: boolean | null;
+  urlUS: string;
+  urlES: string;
+  ctaLabel: string;
+}
+
+interface LiveAmazonItemLike {
+  asin?: string;
+  detail_page_url?: string | null;
+  image_large_url?: string | null;
+  image_medium_url?: string | null;
+  price_display?: string | null;
+  list_price_display?: string | null;
+  savings_percentage?: number | null;
+  availability_type?: string | null;
+  in_stock?: boolean;
+  is_out_of_stock?: boolean;
+}
+
+const AMAZON_PRODUCTS: Record<string, AmazonCatalogItem> = {
   "yamaha-p-145": {
     id: "yamaha-p-145",
     badge: "🏆 #1 Mejor Primer Piano 88 Teclas · Equilibrio Total",
-    title: "Yamaha P-145 — Piano Digital de 88 Teclas Contrapesadas GHC con Sonido de Cola Yamaha CFIIIS",
+    title:
+      "Yamaha P-145 — Piano Digital de 88 Teclas Contrapesadas GHC con Sonido de Cola Yamaha CFIIIS",
     subtitle:
-      "Teclado GHC de martillo graduado compacto (132.6 × 26.8 cm · 11.1 kg), puerto USB-to-Host y salida de audífonos 1/4\".",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Yamaha P-145 88-Key Weighted Action Digital Piano")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Yamaha P-145 Piano Digital 88 Teclas Contrapesadas")}&tag=${AMAZON_TAG_ES}`,
+      'Teclado GHC de martillo graduado compacto (132.6 × 26.8 cm · 11.1 kg), puerto USB-to-Host y salida de audífonos 1/4".',
+    rating: "4.8",
+    reviewsCount: "9.400+",
+    queryUS: "Yamaha P-145 88-Key Weighted Action Digital Piano",
+    queryES: "Yamaha P-145 Piano Digital 88 Teclas Contrapesadas",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Yamaha P-145 88-Key Weighted Action Digital Piano"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Yamaha P-145 Piano Digital 88 Teclas Contrapesadas"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver precio de Yamaha P-145 en Amazon",
   },
   "roland-fp-10": {
     id: "roland-fp-10",
     badge: "🎹 Mejor Sensación al Tocar · Teclado PHA-4 con Escape",
-    title: "Roland FP-10 — Piano Digital de 88 Teclas con Mecanismo PHA-4 Standard, Marfil Sintético y Bluetooth MIDI",
+    title:
+      "Roland FP-10 — Piano Digital de 88 Teclas con Mecanismo PHA-4 Standard, Marfil Sintético y Bluetooth MIDI",
     subtitle:
       "Mecanismo PHA-4 con simulación de escape y triple sensor en solo 128.4 × 25.8 cm con Bluetooth MIDI integrado.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Roland FP-10 88-key Entry Level Digital Piano PHA-4")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Roland FP-10 Piano Digital 88 Teclas Contrapesadas PHA-4")}&tag=${AMAZON_TAG_ES}`,
+    rating: "4.8",
+    reviewsCount: "7.800+",
+    queryUS: "Roland FP-10 88-key Entry Level Digital Piano PHA-4",
+    queryES: "Roland FP-10 Piano Digital 88 Teclas Contrapesadas PHA-4",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Roland FP-10 88-key Entry Level Digital Piano PHA-4"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Roland FP-10 Piano Digital 88 Teclas Contrapesadas PHA-4"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver precio de Roland FP-10 en Amazon",
   },
   "roland-fp-30x": {
     id: "roland-fp-30x",
     badge: "👑 Gama Media-Alta Favorita · 256 Polifonía + Bluetooth Audio",
-    title: "Roland FP-30X — Piano Digital de 88 Teclas PHA-4 con 256 Notas de Polifonía y Bluetooth Audio/MIDI",
+    title:
+      "Roland FP-30X — Piano Digital de 88 Teclas PHA-4 con 256 Notas de Polifonía y Bluetooth Audio/MIDI",
     subtitle:
-      "Altavoces de 22W, doble salida frontal de audífonos (1/4\" y 3.5 mm) y compatibilidad con mueble KSC-70 y 3 pedales KPD-70.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Roland FP-30X Digital Piano with Bluetooth")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Roland FP-30X Piano Digital 88 Teclas")}&tag=${AMAZON_TAG_ES}`,
+      'Altavoces de 22W, doble salida frontal de audífonos (1/4" y 3.5 mm) y compatibilidad con mueble KSC-70 y 3 pedales KPD-70.',
+    rating: "4.8",
+    reviewsCount: "6.500+",
+    queryUS: "Roland FP-30X Digital Piano with Bluetooth",
+    queryES: "Roland FP-30X Piano Digital 88 Teclas",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Roland FP-30X Digital Piano with Bluetooth"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Roland FP-30X Piano Digital 88 Teclas"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Roland FP-30X en Amazon",
   },
   "casio-privia-px-s1100": {
     id: "casio-privia-px-s1100",
     badge: "📐 El Más Delgado para Espacios Pequeños · Solo 23.2 cm de Fondo",
-    title: "Casio Privia PX-S1100 — Piano Digital Ultradelgado de 88 Teclas Contrapesadas con Bluetooth Audio/MIDI",
+    title:
+      "Casio Privia PX-S1100 — Piano Digital Ultradelgado de 88 Teclas Contrapesadas con Bluetooth Audio/MIDI",
     subtitle:
       "Profundidad récord de 23.2 cm ideal para escritorios y apartamentos pequeños, 192 polifonía y adaptador Bluetooth WU-BT10 incluido.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Casio Privia PX-S1100 88-Key Slim Digital Piano")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Casio Privia PX-S1100 Piano Digital 88 Teclas")}&tag=${AMAZON_TAG_ES}`,
+    rating: "4.7",
+    reviewsCount: "5.900+",
+    queryUS: "Casio Privia PX-S1100 88-Key Slim Digital Piano",
+    queryES: "Casio Privia PX-S1100 Piano Digital 88 Teclas",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Casio Privia PX-S1100 88-Key Slim Digital Piano"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Casio Privia PX-S1100 Piano Digital 88 Teclas"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Casio Privia PX-S1100 en Amazon",
   },
   "alesis-recital-pro": {
     id: "alesis-recital-pro",
     badge: "💰 Mejor 88 Teclas Contrapesadas Económico",
-    title: "Alesis Recital Pro / Donner DEP-20 — Piano Digital de 88 Teclas con Acción de Martillo y 20W",
+    title:
+      "Alesis Recital Pro / Donner DEP-20 — Piano Digital de 88 Teclas con Acción de Martillo y 20W",
     subtitle:
-      "88 teclas con peso de martillo real, 128 notas de polifonía, pantalla LCD y salida de audífonos de 1/4\" por menos de $380.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Alesis Recital Pro 88 Key Digital Piano Hammer Action Weighted Keys")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Alesis Recital Pro Piano Digital 88 Teclas Contrapesadas")}&tag=${AMAZON_TAG_ES}`,
+      '88 teclas con peso de martillo real, 128 notas de polifonía, pantalla LCD y salida de audífonos de 1/4".',
+    rating: "4.6",
+    reviewsCount: "14.200+",
+    queryUS: "Alesis Recital Pro 88 Key Digital Piano Hammer Action Weighted Keys",
+    queryES: "Alesis Recital Pro Piano Digital 88 Teclas Contrapesadas",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Alesis Recital Pro 88 Key Digital Piano Hammer Action Weighted Keys"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Alesis Recital Pro Piano Digital 88 Teclas Contrapesadas"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Alesis Recital Pro en Amazon",
   },
   "yamaha-psr-e383": {
     id: "yamaha-psr-e383",
     badge: "✨ #1 Mejor Teclado de 61 Teclas para Principiantes y Niños",
-    title: "Yamaha PSR-E383 — Teclado Portátil de 61 Teclas Sensibles al Tacto (Touch Response) con 650 Sonidos",
+    title:
+      "Yamaha PSR-E383 — Teclado Portátil de 61 Teclas Sensibles al Tacto (Touch Response) con 650 Sonidos",
     subtitle:
       "Compacto (94.1 cm · 4.4 kg), sensibilidad a la velocidad en 4 niveles, interfaz USB Audio/MIDI y entrada para pedal de sustain.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Yamaha PSR-E383 61-Key Touch Sensitive Portable Keyboard")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Yamaha PSR-E383 Teclado Portátil 61 Teclas Sensibles al Tacto")}&tag=${AMAZON_TAG_ES}`,
+    rating: "4.8",
+    reviewsCount: "18.500+",
+    queryUS: "Yamaha PSR-E383 61-Key Touch Sensitive Portable Keyboard",
+    queryES: "Yamaha PSR-E383 Teclado Portátil 61 Teclas Sensibles al Tacto",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Yamaha PSR-E383 61-Key Touch Sensitive Portable Keyboard"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Yamaha PSR-E383 Teclado Portátil 61 Teclas Sensibles al Tacto"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Yamaha PSR-E383 en Amazon",
   },
   "casio-ct-s300": {
     id: "casio-ct-s300",
     badge: "🎒 Mejor 61 Teclas Económico y Ultracompacto",
-    title: "Casio Casiotone CT-S300 / CT-S1 — Teclado Portátil de 61 Teclas Sensibles al Tacto con Asa",
+    title:
+      "Casio Casiotone CT-S300 / CT-S1 — Teclado Portátil de 61 Teclas Sensibles al Tacto con Asa",
     subtitle:
-      "Solo 93 × 25.6 cm y 3.3 kg de peso, teclas tipo caja de piano con Touch Response, salida de audífonos y entrada de pedal 1/4\".",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Casio Casiotone CT-S300 61-Key Touch Sensitive Portable Keyboard")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Casio Casiotone CT-S300 Teclado 61 Teclas Sensibles")}&tag=${AMAZON_TAG_ES}`,
+      'Solo 93 × 25.6 cm y 3.3 kg de peso, teclas tipo caja de piano con Touch Response, salida de audífonos y entrada de pedal 1/4".',
+    rating: "4.7",
+    reviewsCount: "21.300+",
+    queryUS: "Casio Casiotone CT-S300 61-Key Touch Sensitive Portable Keyboard",
+    queryES: "Casio Casiotone CT-S300 Teclado 61 Teclas Sensibles",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Casio Casiotone CT-S300 61-Key Touch Sensitive Portable Keyboard"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Casio Casiotone CT-S300 Teclado 61 Teclas Sensibles"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver Casio Casiotone CT-S300 en Amazon",
   },
   "m-audio-sp2-pedal": {
     id: "m-audio-sp2-pedal",
     badge: "🦶 #1 Pedal de Sustain Universal · Interruptor de Polaridad Compatible",
-    title: "M-Audio SP-2 — Pedal de Sustain Universal Estilo Piano Acústico con Selector de Polaridad (N.O. / N.C.)",
+    title:
+      "M-Audio SP-2 — Pedal de Sustain Universal Estilo Piano Acústico con Selector de Polaridad (N.O. / N.C.)",
     subtitle:
-      "Interruptor de polaridad 100 % compatible con Yamaha, Casio, Roland, Kawai, Korg y Alesis, base de goma antideslizante y jack 1/4\".",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("M-Audio SP-2 Universal Sustain Pedal with Piano Style Action")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("M-Audio SP-2 Pedal Sustain Universal Piano Teclado")}&tag=${AMAZON_TAG_ES}`,
+      'Interruptor de polaridad 100 % compatible con Yamaha, Casio, Roland, Kawai, Korg y Alesis, base de goma antideslizante y jack 1/4".',
+    rating: "4.8",
+    reviewsCount: "46.800+",
+    queryUS: "M-Audio SP-2 Universal Sustain Pedal with Piano Style Action",
+    queryES: "M-Audio SP-2 Pedal Sustain Universal Piano Teclado",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "M-Audio SP-2 Universal Sustain Pedal with Piano Style Action"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "M-Audio SP-2 Pedal Sustain Universal Piano Teclado"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver pedal M-Audio SP-2 en Amazon",
   },
   "stand-z-and-bench": {
     id: "stand-z-and-bench",
     badge: "🪑 Soporte en Z Ultra-Estable + Banco Ajustable · Cero Temblores",
-    title: "Soporte de Teclado en Z Heavy Duty (Plixio / Liquid Stands) + Banco de Piano Acolchado Ajustable",
+    title:
+      "Soporte de Teclado en Z Heavy Duty (Plixio / Liquid Stands) + Banco de Piano Acolchado Ajustable",
     subtitle:
       "Soporta hasta 113 kg (250 lb) sin vibrar con pianos de 88 teclas, correas de seguridad y espacio libre para las rodillas y el pedal.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Heavy Duty Z Style Keyboard Piano Stand and Adjustable Padded Piano Bench")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Soporte Teclado Piano en Z Heavy Duty y Banqueta Piano Ajustable")}&tag=${AMAZON_TAG_ES}`,
+    rating: "4.8",
+    reviewsCount: "19.400+",
+    queryUS:
+      "Heavy Duty Z Style Keyboard Piano Stand and Adjustable Padded Piano Bench",
+    queryES:
+      "Soporte Teclado Piano en Z Heavy Duty y Banqueta Piano Ajustable",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Heavy Duty Z Style Keyboard Piano Stand and Adjustable Padded Piano Bench"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Soporte Teclado Piano en Z Heavy Duty y Banqueta Piano Ajustable"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver soporte en Z y banco en Amazon",
   },
   "headphones-ath-m20x": {
     id: "headphones-ath-m20x",
-    badge: "🎧 #1 Audífonos para Piano Digital · Cero Latencia + Adaptador 1/4\"",
-    title: "Audio-Technica ATH-M20x / Sony MDR-7506 — Audífonos de Estudio Cerrados con Cable de 3m y Adaptador 1/4\"",
+    badge: '🎧 #1 Audífonos para Piano Digital · Cero Latencia + Adaptador 1/4"',
+    title:
+      'Audio-Technica ATH-M20x / Sony MDR-7506 — Audífonos de Estudio Cerrados con Cable de 3m y Adaptador 1/4"',
     subtitle:
-      "Impedancia ideal de 47 Ω, 0 ms de latencia, cable largo de 3 metros y adaptador de 3.5 mm a 6.35 mm (1/4\") incluido en la caja.",
-    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Audio-Technica ATH-M20x Professional Studio Monitor Headphones 1/4 Adapter")}&tag=${AMAZON_TAG_US}`,
-    urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Audio-Technica ATH-M20x Auriculares Estudio Piano Digital Adaptador 6.35mm")}&tag=${AMAZON_TAG_ES}`,
+      'Impedancia ideal de 47 Ω, 0 ms de latencia, cable largo de 3 metros y adaptador de 3.5 mm a 6.35 mm (1/4") incluido en la caja.',
+    rating: "4.7",
+    reviewsCount: "39.200+",
+    queryUS:
+      "Audio-Technica ATH-M20x Professional Studio Monitor Headphones 1/4 Adapter",
+    queryES:
+      "Audio-Technica ATH-M20x Auriculares Estudio Piano Digital Adaptador 6.35mm",
+    urlUS: `https://www.amazon.com/s?k=${encodeURIComponent(
+      "Audio-Technica ATH-M20x Professional Studio Monitor Headphones 1/4 Adapter"
+    )}&tag=${AMAZON_TAG_US}`,
+    urlES: `https://www.amazon.es/s?k=${encodeURIComponent(
+      "Audio-Technica ATH-M20x Auriculares Estudio Piano Digital Adaptador 6.35mm"
+    )}&tag=${AMAZON_TAG_ES}`,
+    ctaLabel: "Ver audífonos ATH-M20x en Amazon",
   },
 };
+
+function deriveStockFlags(item: LiveAmazonItemLike): {
+  inStock: boolean | null;
+  isOutOfStock: boolean | null;
+} {
+  if (typeof item.is_out_of_stock === "boolean") {
+    return {
+      inStock:
+        typeof item.in_stock === "boolean"
+          ? item.in_stock
+          : !item.is_out_of_stock,
+      isOutOfStock: item.is_out_of_stock,
+    };
+  }
+  const avail = String(item.availability_type || "").toUpperCase();
+  if (!avail && !item.price_display) {
+    return { inStock: null, isOutOfStock: null };
+  }
+  const isOut =
+    avail === "OUT_OF_STOCK" ||
+    avail === "UNAVAILABLE" ||
+    avail === "PREORDER_UNAVAILABLE";
+  const inStock =
+    !isOut &&
+    (avail === "IN_STOCK" ||
+      avail === "IN_STOCK_SCARCE" ||
+      Boolean(item.price_display));
+  return { inStock, isOutOfStock: isOut };
+}
+
+async function fetchLiveAmazonItemES(
+  item: AmazonCatalogItem
+): Promise<LiveAmazonItemLike | null> {
+  const nowIso = new Date().toISOString();
+
+  // 1. Check amazon_products_cache if asinES is configured
+  if (item.asinES) {
+    try {
+      const { data: prodRow } = await supabase
+        .from("amazon_products_cache")
+        .select(
+          "asin,detail_page_url,image_large_url,image_medium_url,price_display,list_price_display,savings_percentage,availability_type"
+        )
+        .eq("country", "ES")
+        .eq("partner_tag", AMAZON_TAG_ES)
+        .eq("asin", item.asinES.toUpperCase())
+        .gt("expires_at", nowIso)
+        .maybeSingle();
+      if (prodRow) {
+        return prodRow as LiveAmazonItemLike;
+      }
+    } catch {
+      // silent fallback
+    }
+  }
+
+  // 2. Check amazon_search_cache by query_key
+  const cleanKeywords = item.queryES.trim().slice(0, 140);
+  const queryKey = `all:${cleanKeywords.toLowerCase()}`;
+  try {
+    const { data: searchRow } = await supabase
+      .from("amazon_search_cache")
+      .select("items")
+      .eq("country", "ES")
+      .eq("partner_tag", AMAZON_TAG_ES)
+      .eq("query_key", queryKey)
+      .gt("expires_at", nowIso)
+      .maybeSingle();
+    if (
+      searchRow &&
+      Array.isArray(searchRow.items) &&
+      searchRow.items.length > 0
+    ) {
+      return searchRow.items[0] as LiveAmazonItemLike;
+    }
+  } catch {
+    // silent fallback
+  }
+
+  // 3. Live call to amazon-products Edge Function with 2200ms timeout
+  if (!SUPABASE_URL || !cleanKeywords) return null;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), AMAZON_LIVE_TIMEOUT_MS);
+  try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (SUPABASE_SERVICE_ROLE_KEY) {
+      headers.Authorization = `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`;
+    }
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/amazon-products`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        action: "search",
+        country: "ES",
+        partner_tag: AMAZON_TAG_ES,
+        keywords: cleanKeywords,
+        limit: 1,
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    if (
+      data?.ok &&
+      data?.live &&
+      Array.isArray(data.results) &&
+      data.results.length > 0
+    ) {
+      return data.results[0] as LiveAmazonItemLike;
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function enrichRecommendedProducts(
+  items: AmazonCatalogItem[],
+  region: "ES" | "US"
+): Promise<AmazonProductCard[]> {
+  return Promise.all(
+    items.map(async (prod): Promise<AmazonProductCard> => {
+      const storeLabel = region === "ES" ? "Amazon.es" : "Amazon.com";
+      const baseCard: AmazonProductCard = {
+        id: prod.id,
+        badge: prod.badge,
+        title: prod.title,
+        subtitle: prod.subtitle,
+        rating: prod.rating,
+        reviewsCount: prod.reviewsCount,
+        image: null,
+        priceDisplay: null,
+        listPriceDisplay: null,
+        savingsPercentage: null,
+        inStock: null,
+        isOutOfStock: null,
+        urlUS: prod.urlUS,
+        urlES: prod.urlES,
+        ctaLabel: prod.ctaLabel || `Ver precio hoy en ${storeLabel}`,
+      };
+
+      const live = await fetchLiveAmazonItemES(prod).catch(() => null);
+      if (!live) return baseCard;
+
+      const image = live.image_large_url || live.image_medium_url || null;
+      if (region !== "ES") {
+        // Never leak ES EUR prices or ES stock into US mode
+        return {
+          ...baseCard,
+          image,
+        };
+      }
+
+      const priceDisplay = live.price_display || null;
+      const listPriceDisplay =
+        priceDisplay &&
+        live.list_price_display &&
+        live.list_price_display !== priceDisplay
+          ? live.list_price_display
+          : null;
+      const savingsPercentage =
+        priceDisplay &&
+        typeof live.savings_percentage === "number" &&
+        live.savings_percentage > 0
+          ? live.savings_percentage
+          : null;
+      const { inStock, isOutOfStock } = deriveStockFlags(live);
+
+      return {
+        ...baseCard,
+        image,
+        priceDisplay,
+        listPriceDisplay,
+        savingsPercentage,
+        inStock,
+        isOutOfStock,
+        urlES: live.detail_page_url || prod.urlES,
+      };
+    })
+  );
+}
 
 function calculateCostUsd(
   model: string,
@@ -465,7 +791,7 @@ Deno.serve(async (req: Request) => {
     const visitorId = String(
       body.visitor_id || "gdp-" + crypto.randomUUID().slice(0, 8)
     ).slice(0, 80);
-    const region = body.region === "ES" ? "ES" : "US";
+    const region: "ES" | "US" = body.region === "ES" ? "ES" : "US";
     const storeName = region === "ES" ? "Amazon.es" : "Amazon.com";
     const pageUrl = String(body.page_url || SITE + "/").slice(0, 500);
     const userAgent = String(
@@ -549,13 +875,14 @@ Deno.serve(async (req: Request) => {
 
 Tu doble misión es:
 1. RESPONDER TODAS LAS DUDAS DEL USUARIO con precisión práctica:
-   - Comparar pianos de 88 teclas contrapesadas: Yamaha P-145, Roland FP-10, Roland FP-30X, Casio Privia PX-S1100 y Alesis Recital Pro / Donner DEP-20.
-   - Comparar teclados de 61 teclas con sensibilidad al tacto (Touch Response): Yamaha PSR-E383 y Casio Casiotone CT-S300 / CT-S1.
-   - Indicar siempre la compatibilidad exacta de accesorios: pedal de sustain universal M-Audio SP-2, soporte en Z Heavy Duty (deja espacio libre para las rodillas y soporta 113 kg) con banco ajustable a 71–73 cm de altura de tecla, y audífonos con cable de 32–64 Ω con adaptador de 1/4" como los Audio-Technica ATH-M20x (0 ms de latencia; nunca Bluetooth para tocar).
+   - Comparar pianos de 88 teclas contrapesadas: Yamaha P-145 (teclado GHC compacto de 132.6 × 26.8 cm y 11.1 kg, sonido CFIIIS), Roland FP-10 (teclado PHA-4 Standard con escape y marfil en 128.4 × 25.8 cm + Bluetooth MIDI), Roland FP-30X (polifonía 256 + Bluetooth Audio/MIDI + altavoces 22W), Casio Privia PX-S1100 (el más delgado con solo 23.2 cm de fondo) y Alesis Recital Pro / Donner DEP-20 (88 teclas martillo económicas).
+   - Comparar teclados de 61 teclas con sensibilidad al tacto (Touch Response): Yamaha PSR-E383 (650 voces, USB Audio/MIDI, 94.1 cm) y Casio Casiotone CT-S300 / CT-S1 (93 × 25.6 cm y solo 3.3 kg).
+   - Indicar siempre la compatibilidad exacta de accesorios: pedal de sustain universal M-Audio SP-2 (con interruptor de polaridad N.O./N.C. que evita que suene al revés en cualquier marca), soporte en Z Heavy Duty (deja espacio libre para las rodillas y soporta 113 kg) con banco ajustable a 71–73 cm de altura de tecla, y audífonos con cable de 32–64 Ω con adaptador de 1/4" como los Audio-Technica ATH-M20x (0 ms de latencia; nunca Bluetooth para tocar).
    - Enlazar en tu respuesta a entre 1 y 3 guías de nuestro listado inferior usando Markdown exacto: [Título](${SITE}/categoria/slug/) e incluir sus slugs en "recommended_slugs".
 2. AYUDAR ACTIVAMENTE A QUE COMPREN EL PRODUCTO IDEAL EN AMAZON (${storeName}):
    - Recomienda siempre el piano digital, teclado, pedal, soporte o audífonos exactos de nuestro CATÁLOGO AMAZON OFICIAL de abajo.
    - Incluye en tu texto un enlace Markdown directo al producto en ${storeName} usando su URL_${region} exacta y añade entre 1 y 2 IDs en "recommended_product_ids".
+   - No inventes precios fijos exactos; indica al usuario que consulte el precio actualizado en las tarjetas de ${storeName}.
 
 CATÁLOGO AMAZON OFICIAL (${storeName}):
 ${amazonCatalogPrompt}
@@ -631,12 +958,22 @@ Responde ÚNICAMENTE con un objeto JSON válido con estas 4 llaves exactas:
       .filter((r): r is ArticleRow => Boolean(r))
       .map(toArticleCard);
 
-    const productIds: string[] = Array.isArray(parsed.recommended_product_ids)
+    const rawProductIds: string[] = Array.isArray(
+      parsed.recommended_product_ids
+    )
       ? parsed.recommended_product_ids.slice(0, 2)
       : ["yamaha-p-145"];
-    const recommendedProducts: AmazonProductCard[] = productIds
+    const matchedCatalogItems: AmazonCatalogItem[] = rawProductIds
       .map((id) => AMAZON_PRODUCTS[id])
-      .filter((p): p is AmazonProductCard => Boolean(p));
+      .filter((p): p is AmazonCatalogItem => Boolean(p));
+
+    const finalCatalogItems =
+      matchedCatalogItems.length > 0
+        ? matchedCatalogItems
+        : [AMAZON_PRODUCTS["yamaha-p-145"]];
+
+    const recommendedProducts: AmazonProductCard[] =
+      await enrichRecommendedProducts(finalCatalogItems, region);
 
     const suggestedOptions: string[] = Array.isArray(parsed.suggested_options)
       ? parsed.suggested_options
@@ -664,6 +1001,7 @@ Responde ÚNICAMENTE con un objeto JSON válido con estas 4 llaves exactas:
         role: "assistant",
         content: replyText,
         recommended_articles: recommendedArticles,
+        recommended_products: recommendedProducts,
         suggested_options: suggestedOptions,
         model: activeModel,
         prompt_tokens: promptTokens,

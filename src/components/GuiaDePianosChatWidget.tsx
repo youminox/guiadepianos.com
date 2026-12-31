@@ -40,6 +40,13 @@ export interface ChatAmazonProductCard {
   subtitle: string;
   urlUS: string;
   urlES: string;
+  image?: string | null;
+  priceDisplay?: string | null;
+  listPriceDisplay?: string | null;
+  savingsPercentage?: number | null;
+  inStock?: boolean | null;
+  isOutOfStock?: boolean | null;
+  ctaLabel?: string | null;
 }
 
 interface ChatMessage {
@@ -341,6 +348,15 @@ export default function GuiaDePianosChatWidget() {
     });
   };
 
+  const handleRegionChange = (next: AmazonStoreRegion) => {
+    setRegion(next);
+    try {
+      localStorage.setItem("gdp_amazon_region", next);
+    } catch {
+      // ignore
+    }
+  };
+
   if (!isEnabled) return null;
   const lastMsg = messages[messages.length - 1];
   const storeName = region === "US" ? "Amazon.com" : "Amazon.es";
@@ -388,7 +404,7 @@ export default function GuiaDePianosChatWidget() {
               <div className="hidden sm:flex items-center rounded-full bg-white/10 p-0.5 text-[10px] font-bold mr-1">
                 <button
                   type="button"
-                  onClick={() => setRegion("US")}
+                  onClick={() => handleRegionChange("US")}
                   className={`px-1.5 py-0.5 rounded-full cursor-pointer ${
                     region === "US" ? "bg-amber-400 text-slate-950" : "text-white/80"
                   }`}
@@ -397,7 +413,7 @@ export default function GuiaDePianosChatWidget() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setRegion("ES")}
+                  onClick={() => handleRegionChange("ES")}
                   className={`px-1.5 py-0.5 rounded-full cursor-pointer ${
                     region === "ES" ? "bg-amber-400 text-slate-950" : "text-white/80"
                   }`}
@@ -476,21 +492,87 @@ export default function GuiaDePianosChatWidget() {
                     <div className="space-y-2 pl-1">
                       {m.recommendedProducts.map((prod) => {
                         const prodUrl = region === "ES" ? prod.urlES : prod.urlUS;
-                        const storeName = region === "ES" ? "Amazon.es" : "Amazon.com";
+                        const activeStore =
+                          region === "ES" ? "Amazon.es" : "Amazon.com";
+                        const showLiveEsPrice =
+                          region === "ES" && Boolean(prod.priceDisplay);
+                        const hasDiscount =
+                          showLiveEsPrice &&
+                          typeof prod.savingsPercentage === "number" &&
+                          prod.savingsPercentage > 0;
+                        const ctaText =
+                          prod.ctaLabel || `🛒 Ver precio hoy en ${activeStore}`;
+
                         return (
                           <div
                             key={prod.id}
-                            className="rounded-xl border border-amber-300/70 bg-amber-50/70 p-2.5 shadow-sm"
+                            className="rounded-xl border border-amber-300/70 bg-amber-50/75 p-2.5 shadow-sm"
                           >
-                            <span className="inline-block rounded-full bg-amber-200/70 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
-                              {prod.badge}
-                            </span>
-                            <p className="mt-1 font-display text-xs font-extrabold text-slate-900 leading-snug">
-                              {prod.title}
-                            </p>
-                            <p className="mt-0.5 text-[11px] text-slate-600 line-clamp-2">
-                              {prod.subtitle}
-                            </p>
+                            <div className="flex items-start gap-2.5">
+                              {prod.image && (
+                                <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-amber-200/80 bg-white p-1">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={prod.image}
+                                    alt={prod.title}
+                                    loading="lazy"
+                                    className="h-full w-full object-contain"
+                                    onError={(e) => {
+                                      const box = e.currentTarget.parentElement;
+                                      if (box) box.style.display = "none";
+                                    }}
+                                  />
+                                </div>
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <span className="inline-block rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
+                                  {prod.badge}
+                                </span>
+                                <p className="mt-1 font-display text-xs font-extrabold text-slate-900 leading-snug">
+                                  {prod.title}
+                                </p>
+                                <p className="mt-0.5 text-[11px] text-slate-600 line-clamp-2">
+                                  {prod.subtitle}
+                                </p>
+                              </div>
+                            </div>
+
+                            {showLiveEsPrice && (
+                              <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-lg bg-white/90 px-2.5 py-1.5 border border-amber-200/70">
+                                <span className="font-display text-sm font-extrabold text-slate-950">
+                                  {prod.priceDisplay}
+                                </span>
+                                {prod.listPriceDisplay &&
+                                  prod.listPriceDisplay !== prod.priceDisplay && (
+                                    <span className="text-[11px] text-slate-400 line-through">
+                                      {prod.listPriceDisplay}
+                                    </span>
+                                  )}
+                                {hasDiscount && (
+                                  <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                                    -{prod.savingsPercentage}%
+                                  </span>
+                                )}
+                                {prod.isOutOfStock ? (
+                                  <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                                    ⚠ Sin stock
+                                  </span>
+                                ) : prod.inStock ? (
+                                  <span className="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                                    ✓ En stock
+                                  </span>
+                                ) : null}
+                              </div>
+                            )}
+
+                            {!showLiveEsPrice &&
+                              region === "ES" &&
+                              prod.isOutOfStock && (
+                                <div className="mt-2 rounded-lg bg-amber-100/90 px-2.5 py-1 text-[11px] font-bold text-amber-950">
+                                  ⚠ Temporalmente sin stock en Amazon.es
+                                </div>
+                              )}
+
                             <a
                               href={prodUrl}
                               target="_blank"
@@ -506,7 +588,7 @@ export default function GuiaDePianosChatWidget() {
                               }
                               className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-400 transition"
                             >
-                              <span>🛒 Ver precio hoy en {storeName}</span>
+                              <span>{ctaText}</span>
                               <span>↗</span>
                             </a>
                           </div>
