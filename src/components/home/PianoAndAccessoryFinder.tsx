@@ -37,7 +37,7 @@ export default function PianoAndAccessoryFinder({
 }) {
   const [k, setK] = useState(options[0].key);
   const [spaceWidthCm, setSpaceWidthCm] = useState(140);
-  const [region, setRegion] = useState<AmazonStoreRegion>("US");
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
 
   useEffect(() => {
     setRegion(detectUserAmazonRegion());

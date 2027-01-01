@@ -23,7 +23,7 @@ export default function ClientEffects({
   stickySource?: string;
 }) {
   const [show, setShow] = useState(false);
-  const [region, setRegion] = useState<AmazonStoreRegion>("US");
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
 
   useEffect(() => {
     setRegion(detectUserAmazonRegion());
